@@ -306,7 +306,7 @@
           "decided": 9,
           "command_to_rule_out_7": "build/methods/bilinear_rank/exhaustive/decide-rank evidence/fixtures/gf16_multiplication.tensor --target 7"
         },
-        "known": ">= 8 by de Groote, since 2n-1 is attained only for n <= q/2 + 1",
+        "known": ">= 8 by Winograd and de Groote (lsw1983 item (iii), degroote1983), since 2n-1 is attained only for n <= q/2 + 1",
         "reading": "Decided exactly: 9. The exact search ruled out everything below, 5, 6 and 7 free from the polynomial bounds and 8 by exhaustion; the heuristic supplied the 9, and neither method could have done it alone."
       }
     ],

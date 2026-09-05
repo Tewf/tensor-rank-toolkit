@@ -24,8 +24,9 @@ both. The exact search ruled out 5, 6 and 7 in half a minute, then 8 in
 reached 9. Neither could have done it alone: the search cannot get to 9 from
 nothing at this speed, and the heuristic proves nothing.
 
-de Groote's theorem says the bound `2n-1` is attained only for `n ≤ q/2 + 1`, so
-GF(16) over GF(2) must need more than 7. **That half no longer needs the
+Winograd's and de Groote's theorem (`[lsw1983]` item (iii), `[degroote1983]`) says
+the bound `2n-1` is attained only for `n ≤ q/2 + 1`, so GF(16) over GF(2) must
+need more than 7. **That half no longer needs the
 theorem**: the rank-sum bound gets `≥ 8` from the tensor in milliseconds, with no
 theorem, no solver and no exhaustion, because all fifteen nonzero contractions
 have full rank 4 (the span is a field, so every nonzero element is invertible)

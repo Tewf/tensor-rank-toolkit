@@ -19,7 +19,7 @@ field characteristic (2 throughout this table).
 | `⟨3,3,3⟩` | 27 | **27**, no first step | **24** · 38.1 s | out of reach | open, 19–23 |
 | W state | 3 | 3 | | **exactly 3** | 3, border rank 2 |
 | Cyclic convolution, length 5 | 25 | **10** | | **≥ 9** | |
-| GF(16) over GF(2) | 16 | **9** | 9 · 0.69 s | **exactly 9** | ≥ 8 by de Groote |
+| GF(16) over GF(2) | 16 | **9** | 9 · 0.69 s | **exactly 9** | ≥ 8 by Winograd and de Groote |
 
 "No first step" is the step 3 shortlist coming back empty, and it stops
 `minimise-rank` and nothing else. The plateau column is the same heuristic
