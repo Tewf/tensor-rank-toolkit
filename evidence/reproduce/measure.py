@@ -114,7 +114,11 @@ def version_of(binary, *flags):
         return None
     for flag in flags or ("--version",):
         try:
-            done = subprocess.run([binary, flag], capture_output=True, text=True, timeout=10)
+            # stdin closed: cbc prints its banner and then waits for a command, and
+            # under a launcher whose stdin never reaches EOF that wait is the whole
+            # timeout, after which a tool with a version got the no-version marker.
+            done = subprocess.run([binary, flag], capture_output=True, text=True, timeout=10,
+                                  stdin=subprocess.DEVNULL)
         except (OSError, subprocess.SubprocessError):
             continue
         found = version_in(done.stdout + done.stderr)
