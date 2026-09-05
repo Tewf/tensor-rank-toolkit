@@ -131,6 +131,14 @@ jobs:
         if: always()
         run: python3 evidence/reproduce/notice_scope.py
 
+      # The 2026-09-03 regroup moved every top-level folder and swept the
+      # paths; three files were not in the sweep and carried 124 links into
+      # folders that no longer existed, for two days, because nothing read a
+      # link. This does, on every tracked page.
+      - name: Every relative link points at something
+        if: always()
+        run: python3 evidence/reproduce/links.py
+
       # The GF(16) exhaustion, 105 600 301 nodes: 247.118 s on the reference core
       # (methods/satisfiability/results.json, re-measured 2026-08-23) and
       # longer on a shared runner, which is more than every other question in the

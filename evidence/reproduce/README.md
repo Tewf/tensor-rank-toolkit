@@ -19,8 +19,8 @@ timings, and why it must not is the first thing
 invocations (full rewrite, `--counts`, `--slow`). The protocol a timing was
 taken under is [`../../MEASURING.md`](../../MEASURING.md).
 
-Four guards hold one file's claim to the file it must agree with, and CI runs
-`measure.py --check` first and the other three even when it fails
+Five guards hold one file's claim to the file it must agree with, and CI runs
+`measure.py --check` first and the other four even when it fails
 ([`../../.github/workflows/ci.yml`](../../.github/workflows/ci.yml)):
 
 ```mermaid
@@ -31,9 +31,10 @@ flowchart LR
     test["canonical_augmentation's<br/>own test"] -->|"quoted_numbers.py"| prose
     cmake["CMakeLists.txt"] -->|"notice_scope.py"| notice["NOTICE"]
     plinopt["evidence/fixtures/plinopt/"] -->|"notice_scope.py"| notice
+    pages["every tracked .md and .html page"] -->|"links.py"| tree["the paths in the tree"]
 ```
 
-Five files, one role each, and each says its own rules at the top:
+Six files, one role each, and each says its own rules at the top:
 
 - [`measure.py`](measure.py): runs the invocations and compares or rewrites
   the results files, stamping provenance on everything it writes.
@@ -46,3 +47,5 @@ Five files, one role each, and each says its own rules at the top:
   a wall clock, its header says which half that is.
 - [`notice_scope.py`](notice_scope.py): that NOTICE claims every directory
   the build adds, and counts what it credits.
+- [`links.py`](links.py): that every relative link on every tracked page
+  points at something.
