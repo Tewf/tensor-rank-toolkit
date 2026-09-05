@@ -39,9 +39,11 @@ inline double general_linear_order(double characteristic, std::size_t order) {
     return total;
 }
 
-/// Above this, `auto` refuses instead of building. `⟨2,2,2⟩` over GF(2) needs
-/// 36 pairs and `⟨3,3,3⟩` needs 28 224; a 4×4 map over GF(2) would need four
-/// hundred million, which is a refusal rather than a wait.
+/// Above this, `auto` refuses instead of building. The count is `|GL_rows| ×
+/// |GL_columns|` of the slices: a 2×2 map over GF(2) needs 36 pairs and a 3×3
+/// map 28 224, while a 4×4 map over GF(2) would need four hundred million,
+/// which is a refusal rather than a wait. `⟨2,2,2⟩` has 4×4 slices, so it is
+/// the refusal and takes `--symmetry matmul`, whose group needs no building.
 inline constexpr double kLargestAmbientGroup = 1e6;
 
 /// The **ambient** group a choice names, not the stabiliser of any map.
