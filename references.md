@@ -387,9 +387,13 @@ solved cheaply.
 **Not read.** It is named through `[permlib]`, whose
 `include/permlib/search/orbit_lex_min_search.h` cites it by title and year as what
 that file implements, and through Jefferson et al.'s account of it, the same way
-`[gabriel1972]` is named through `[brion2008]`. No numbered result of it is quoted
-anywhere here, and none should be until somebody has the paper. What matters for
-this repository is settled without it: the group is prescribed rather than
+`[gabriel1972]` is named through `[brion2008]`. **But it was in hand once**:
+[`the-derivation.md`](methods/bilinear_rank/canonical_augmentation/when-canonical-pays/the-derivation.md)
+quotes three of its sentences verbatim and its section 3.4 cost split, written on
+2026-08-20, and the paper is not on file here: ACM subscription only, no open copy
+found on 2026-09-05. Those quotes cannot be re-checked until somebody opens it
+again, nothing else here quotes a numbered result of it, and nothing should until
+then. What matters for this repository is settled without it: the group is prescribed rather than
 discovered, which is why `nauty` is the wrong instrument and not merely a slower
 one, since it would canonise under `Sym(left) x Sym(right)`, merge orbits `G`
 separates and yield a floor nothing downstream could catch.
@@ -402,6 +406,30 @@ BSD 3-clause. Vendored at commit `2b4e468`, the `include/` tree unmodified, in
 enough of `permutation.h` and `transversal/` to know that the transversal is a
 Schreier tree rather than explicit, which is what makes a degree of 261 121
 affordable. Not read: everything else.
+
+**`luks1993`**: E. M. Luks. *Permutation groups and polynomial-time computation.*
+In *Groups and Computation*, DIMACS Series in Discrete Mathematics and
+Theoretical Computer Science **11** (1993), 139-175; the author's copy is
+[ix.cs.uoregon.edu/~luks/dimacs.pdf](https://ix.cs.uoregon.edu/~luks/dimacs.pdf).
+Read: section 4, *Not known to be in polynomial time*. Proposition 4.2,
+"GRAPH-ISO is polynomial-time reducible to STAB", and Proposition 4.3, "The
+problems STAB, INTER and CENT are polynomial-time equivalent", are what
+[`the-derivation.md`](methods/bilinear_rank/canonical_augmentation/when-canonical-pays/the-derivation.md)
+and `canonical_route_price.h` cite for the setwise stabiliser being the one
+unbounded term of the canonical route's price. The remark after 4.3 records the
+DIMACS panel's sentiment that the three are "not hard in practice", which is the
+position the backtrack here takes and measures rather than proves.
+
+**`seress2003`**: Á. Seress. *Permutation Group Algorithms.* Cambridge Tracts in
+Mathematics **152**, Cambridge University Press, 2003. **Not read.** Theorem
+4.5.5, page 75, is what `the-derivation.md` and `canonical_route_price.h` cite
+for the stabiliser-chain row of the canonical route's price: a Monte Carlo
+algorithm computing a base and strong generating set in
+`O(n log n log^4|G| + |X| n log|G|)` time and `O(n log|G| + |X| n)` space, `|X|`
+the generators, quoted here without the generator term. The statement was
+checked on 2026-09-05 against a secondary source that quotes the page and the
+theorem number; the book itself has not been opened here, and one library visit
+closes it.
 
 **`degroote1978`**: H. F. de Groote. *On varieties of optimal algorithms for the
 computation of bilinear mappings. I. The isotropy group of a bilinear mapping.*
@@ -427,6 +455,23 @@ algorithm, `[berger2019]` decides equivalence under it, and
 **Not read**: both parts are behind Elsevier's paywall and no reachable scan was
 found, so no numbered result of either is quoted anywhere here, and the two
 sentences above are the title of part I and `[berger2019]`'s account of part II.
+**The minimal-rank theorem is not in these two papers**: it is `[degroote1983]`.
+
+**`degroote1983`**: H. F. de Groote. *Characterization of division algebras of
+minimal rank and the structure of their algorithm varieties.* SIAM Journal on
+Computing **12**(1) (1983), 101-117,
+[doi:10.1137/0212007](https://doi.org/10.1137/0212007). **Not read**, behind
+SIAM's paywall. Cited from the citing literature: every finite-dimensional
+division algebra of minimal rank is a simple field extension, and for `GF(q^n)`
+over `GF(q)` the rank is `2n-1` exactly when `n <= q/2 + 1`. The finite-field
+literature credits that sentence to Winograd and de Groote jointly (Ballet,
+Pieltant, Rambaud, Sijsling, [arXiv:1601.00126](https://arxiv.org/abs/1601.00126):
+"S. Winograd and H. de Groote have shown that this complexity is >= 2n-1, with
+equality holding if and only if n <= q/2+1"), and `[lsw1983]`'s item (iii),
+the read source here, credits the product modulo `P` to Winograd's 1979 paper
+alone. The name "de Groote's theorem" on
+[`decided-exactly.md`](evidence/benchmark_tensors/decided-exactly.md) means this
+paper and never `[degroote1978]`, which is about the isotropy group.
 
 **`berger2019`**: G. O. Berger, P.-A. Absil, L. De Lathauwer, R. M. Jungers,
 M. Van Barel. *Equivalent Polyadic Decompositions of Matrix Multiplication
