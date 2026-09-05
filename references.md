@@ -384,16 +384,19 @@ the primitive [`pool_set_canon.h`](methods/bilinear_rank/canonical_augmentation/
 to, and the name the field gives the problem `mckay1998`'s canonical parent needs
 solved cheaply.
 
-**Not read.** It is named through `[permlib]`, whose
-`include/permlib/search/orbit_lex_min_search.h` cites it by title and year as what
-that file implements, and through Jefferson et al.'s account of it, the same way
-`[gabriel1972]` is named through `[brion2008]`. **But it was in hand once**:
-[`the-derivation.md`](methods/bilinear_rank/canonical_augmentation/when-canonical-pays/the-derivation.md)
-quotes three of its sentences verbatim and its section 3.4 cost split, written on
-2026-08-20, and the paper is not on file here: ACM subscription only, no open copy
-found on 2026-09-05. Those quotes cannot be re-checked until somebody opens it
-again, nothing else here quotes a numbered result of it, and nothing should until
-then. What matters for this repository is settled without it: the group is prescribed rather than
+**Read**, 2026-09-05, from the ACM copy. Section 3.4, *Complexity Analysis*, is
+what [`the-derivation.md`](methods/bilinear_rank/canonical_augmentation/when-canonical-pays/the-derivation.md)
+reproduces: the stabiliser chain in `O(n log n (log|G|)^4)` by Theorem 4.5.5 of
+`[seress2003]`, his reference [7]; `k` base changes at `O(n (log n)^2 (log|G|)^2)`
+each, Las Vegas, by section 5.4 of the same book; orbits under `G_{i-1}` in
+`O(k n (log n)^c)` in total; `O(k (log n)^c)` a candidate; and the three summed
+candidate bounds, `O(k!)`, `O(n^k)` or `O(2^n)` whichever is smaller, and `k|G|`.
+The three sentences the page quotes are his: that the chain "will be known
+anyway" and "need not be accounted to the smallest image algorithm", that "if
+|G| grows polynomially in n then the running time is polynomial in n for any k",
+and that "experiment suggests that the actual number of candidates is much
+smaller". It is also what `[permlib]`'s `orbit_lex_min_search.h` says it
+implements, and what Jefferson et al. describe. What matters for this repository is settled without it: the group is prescribed rather than
 discovered, which is why `nauty` is the wrong instrument and not merely a slower
 one, since it would canonise under `Sym(left) x Sym(right)`, merge orbits `G`
 separates and yield a floor nothing downstream could catch.
@@ -421,15 +424,14 @@ DIMACS panel's sentiment that the three are "not hard in practice", which is the
 position the backtrack here takes and measures rather than proves.
 
 **`seress2003`**: Á. Seress. *Permutation Group Algorithms.* Cambridge Tracts in
-Mathematics **152**, Cambridge University Press, 2003. **Not read.** Theorem
-4.5.5, page 75, is what `the-derivation.md` and `canonical_route_price.h` cite
-for the stabiliser-chain row of the canonical route's price: a Monte Carlo
-algorithm computing a base and strong generating set in
-`O(n log n log^4|G| + |X| n log|G|)` time and `O(n log|G| + |X| n)` space, `|X|`
-the generators, quoted here without the generator term. The statement was
-checked on 2026-09-05 against a secondary source that quotes the page and the
-theorem number; the book itself has not been opened here, and one library visit
-closes it.
+Mathematics **152**, Cambridge University Press, 2003. **Not read**, cited as `[linton2004]` cites it, his reference [7]: Theorem 4.5.5
+for the stabiliser chain, which he states as `O(n log n (log|G|)^4)`, and
+section 5.4 for the base change at `O(n (log n)^2 (log|G|)^2)`, Las Vegas. That
+is what `the-derivation.md` and `canonical_route_price.h` carry. A secondary
+source quotes the theorem in full on page 75, a Monte Carlo algorithm computing
+a base and strong generating set in `O(n log n log^4|G| + |X| n log|G|)` time,
+`|X|` the generators, the same bound with the generator term. The book itself
+has not been opened here.
 
 **`degroote1978`**: H. F. de Groote. *On varieties of optimal algorithms for the
 computation of bilinear mappings. I. The isotropy group of a bilinear mapping.*

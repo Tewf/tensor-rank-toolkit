@@ -45,8 +45,9 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Luks is now in the ledger as Read, from his own open PDF, with Propositions
   4.2 and 4.3 exactly as cited, and Seress's Theorem 4.5.5 as checked at second
   hand. The same page quotes Linton's section 3.4 verbatim under a ledger entry
-  saying nothing of his may be quoted, and the entry now states the real
-  position: in hand on 2026-08-20, not on file, unverified until reopened. And
+  saying nothing of his may be quoted; the paper was reopened on 2026-09-05,
+  every quote and bound checked, and the entry is Read, with Seress cited as
+  Linton cites him. And
   "de Groote's theorem" for the GF(16) floor pointed at his 1978 isotropy
   paper; the credit is Winograd's and de Groote's 1983 paper, through the read
   Lempel-Seroussi-Winograd entry and a new `degroote1983`. The article cites
