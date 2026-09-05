@@ -10,7 +10,7 @@ corrected in one place.
 
 ```sh
 latexmk -pdf bilinear-rank.tex     # needs a TeX distribution with amsart
-latexmk -C                         # remove the intermediates
+latexmk -c                         # remove the intermediates, keep the PDF
 ```
 
 Which of the theorems a test would catch if it stopped being true is a property
