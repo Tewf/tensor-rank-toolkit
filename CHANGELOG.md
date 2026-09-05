@@ -16,6 +16,30 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   dense rational reader gains its first refusal tests
   (`test_dense_matrix.cpp`) and the suite grows from 95 to 96.
 
+- **Every relative link resolves again, and CI now reads them.** The
+  2026-09-03 regroup swept the paths in the tree and missed three files:
+  `references.md` carried 88 links into folders that no longer existed,
+  `CHANGELOG.md` 34 and `vendor/permlib/README.md` 2, for two days, because
+  nothing checked a link. `evidence/reproduce/links.py` now resolves every
+  relative link, `href` and `src` on every tracked page and fails on one miss.
+
+- **Five figures reconciled with the records that hold them.** The `<2,3,3>`
+  at 8 per-node price is 3 209x, the test's own observation, where three
+  pages had rounded the table's entries into 3 204x. `f3_3x6` is decided in
+  2.69 s and 3.93 s, the greedy results file and the 2026-08-20 rewrites
+  table, where `decided-exactly.md` still summed a 17.28 s and a 7.65 s that
+  predate both. `references.md` said `pool_set_canon.h` was not yet the
+  parent test's canonical form, which it has been since 2026-08-20. The
+  ambient-group ceiling comment labelled slice sizes as matmul shapes. And
+  the pencil's "about 50 microseconds" reads "under a tenth of a
+  millisecond", which a quiet re-measure at 65 reaches and the old figure
+  did not.
+
+- **The article cites the two results its opening names**, Håstad for
+  NP-completeness and Schaefer and Štefankovič for the sharper statement;
+  both entries sat in its bibliography uncited. And its README's clean
+  command was `latexmk -C`, which deletes the PDF it had just built.
+
 ### Changed
 
 - **A documentation pass over every group, against named standards.** The
