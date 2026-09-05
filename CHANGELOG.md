@@ -170,7 +170,7 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **No measurement was deleted and no credit moved.** `against-plinopt.md` and
   `in-front-of-plinopt.md` were two pages of one record, both titled as a
   contest; they merge into
-  [`matrix_sparsification/measured-with-other-tools/`](matrix_sparsification/measured-with-other-tools/README.md),
+  [`matrix_sparsification/measured-with-other-tools/`](methods/matrix_sparsification/measured-with-other-tools/README.md),
   a folder of three pages under the markdown ceiling with a linking README, which
   keeps every number, the carried column, the transposition of `P`, the equal
   effort given to each side and the reversal on one operator in nine.
@@ -291,7 +291,7 @@ other.
   40% of a child, so a parent test cannot pay for itself here. The one high
   reading, 40.6% on `gf64_multiplication`, is round two re-walking round one,
   which a parent test does not remove at all: two rounds are two trees with two
-  roots. [`incumbent_search/what-the-tree-repeats.md`](incumbent_search/what-the-tree-repeats.md).
+  roots. [`incumbent_search/what-the-tree-repeats.md`](methods/bilinear_rank/branch_and_bound/what-the-tree-repeats.md).
   `--orbit-moves` is what does remove most of it where a group exists, and it
   removes it **by removing the tree rather than by deduplicating it**: 2 251
   children to 304 on `matmul_2x2x2`, while what survives on `matmul_2x2x3` is
@@ -312,7 +312,7 @@ other.
   Measured on this repository's own 19-product `gf64_multiplication` scheme and
   kept on `main` rather than on the archive branch, because a rejection whose
   evidence is elsewhere is a rejection nobody can check:
-  [`incumbent_search/why-it-cannot-be-seeded.md`](incumbent_search/why-it-cannot-be-seeded.md).
+  [`incumbent_search/why-it-cannot-be-seeded.md`](methods/bilinear_rank/branch_and_bound/why-it-cannot-be-seeded.md).
 
 
 - **The browser console offers the flags its tools actually take.** Twenty-one
@@ -368,11 +368,11 @@ other.
   cost additions.
 
 - **Two more checks over documents nothing was checking.**
-  [`reproduce/front_page.py`](reproduce/front_page.py) now holds `index.html`'s
+  [`reproduce/front_page.py`](evidence/reproduce/front_page.py) now holds `index.html`'s
   sparsification table to `matrix_sparsification/results.json`, nine cells, three
   totals against the column sums rather than against a fourth measurement, and
   the sentence above the table.
-  [`reproduce/quoted_numbers.py`](reproduce/quoted_numbers.py) grew a second kind
+  [`reproduce/quoted_numbers.py`](evidence/reproduce/quoted_numbers.py) grew a second kind
   of source: a results file asserts a constant at second hand, because
   `measure.py --check` re-derives it on every push. Five claims over eleven
   documents, and the eleventh is the article, whose Table 2 could drift silently
@@ -388,14 +388,14 @@ other.
 
 - **Step 1's span walk holds a GF(2) matrix as bits in machine words**, which is
   the representation
-  [`exhaustive_search/gf2_leaf.h`](exhaustive_search/gf2_leaf.h) already gave the
+  [`exhaustive_search/gf2_leaf.h`](methods/bilinear_rank/exhaustive/gf2_leaf.h) already gave the
   exact search's leaf, applied to the two functions the incumbent search spends
   its life inside. `lower-the-bound` costs one `minimum_weight_basis_with` per
   child, and each of those walks a span taking the rank of a matrix at nearly
   every element, so what a matrix is made of is what that search costs.
   **2.5x to 19.0x**, measured one question at a time with and without the new
   `--general-span`, in
-  [`descent_search/gf2_span_walk.h`](descent_search/gf2_span_walk.h) with the
+  [`descent_search/gf2_span_walk.h`](methods/bilinear_rank/greedy_heuristic/gf2_span_walk.h) with the
   spread explained and the protocol caveat attached: the machine was not quiet,
   so the ratios stand and the seconds are upper bounds.
 
@@ -406,7 +406,7 @@ other.
   rank, a walk step, a dimension and a membership test are packed. Nodes,
   children, moves offered, improvements, branches bounded and the algorithm at
   the end are identical on both paths, and
-  [`descent_search/tests/test_gf2_span_walk.cpp`](descent_search/tests/test_gf2_span_walk.cpp)
+  [`descent_search/tests/test_gf2_span_walk.cpp`](methods/bilinear_rank/greedy_heuristic/tests/test_gf2_span_walk.cpp)
   asserts that entry for entry over six GF(2) fixtures and all three calls.
   GF(3), GF(5), a slice wider than 64 columns and a set of slices that do not
   share a shape reach none of it, checked rather than assumed.
@@ -414,7 +414,7 @@ other.
   four SKIPPED lines.
 
   One primitive was added under it, `gf2_rank` in
-  [`linear_algebra/gf2_bits.h`](linear_algebra/gf2_bits.h): the leaf only ever
+  [`linear_algebra/gf2_bits.h`](core/linear_algebra/gf2_bits.h): the leaf only ever
   needed to know whether a rank was one, and step 1 needs the number.
 
 - **Every published number was re-measured from a clean tree, and not one count
@@ -567,11 +567,11 @@ refuted.
   `matmul_2x2x2` entry for entry, his Karatsuba rebuilds `f2_2x2`, and his
   63-product ⟨3,4,7⟩ rebuilds that map, which the two square triples cannot
   check because a transposed slice rebuilds them correctly.
-  [`formats/interchange/exchanging-files.md`](formats/interchange/exchanging-files.md)
+  [`formats/interchange/exchanging-files.md`](core/formats/interchange/exchanging-files.md)
   is the page for whoever has such files.
 
 - **Thirteen of PLinOpt's own operators, vendored under CeCILL-B** in
-  [`fixtures/plinopt/`](fixtures/plinopt/README.md) with a copy of that licence
+  [`fixtures/plinopt/`](evidence/fixtures/plinopt/README.md) with a copy of that licence
   beside them, as Article 5.3.1 asks. Three were already there and neither
   `NOTICE` nor the directory said where they came from or under what terms.
 
@@ -579,7 +579,7 @@ refuted.
   search runs.** `oracle_guided_search/canonical_route_price.h` weighs the node
   saving against the parent test from the characteristic, the shape, the pool
   size, the factored degree, the group order and the generator count.
-  [`when-canonical-pays/`](oracle_guided_search/when-canonical-pays/README.md)
+  [`when-canonical-pays/`](methods/bilinear_rank/canonical_augmentation/when-canonical-pays/README.md)
   has the derivation, the four operations priced by the new
   `price-canonical-route`, and the ten sweeps it was corrected against. The
   saving side has `[mckay1998, Thm 3]` under it and orbit counting bounding it;
@@ -602,7 +602,7 @@ refuted.
   reached, yields an algorithm whenever it is stopped. The bound is admissible
   because `cost(V) >= dim V`, and the direction can only find, never refute,
   because `cost(V) <= b` exhibits a `b`-product algorithm and `cost(V) > b`
-  exhibits nothing ([`descent_search/sorted_span.h`](descent_search/sorted_span.h)
+  exhibits nothing ([`descent_search/sorted_span.h`](methods/bilinear_rank/greedy_heuristic/sorted_span.h)
   has the counterexample).
 
   Moves are generated from `V` rather than scanned out of the pool. Abel
@@ -617,7 +617,7 @@ refuted.
   where the descent's step-3 shortlist is **0 of 16 129** and it cannot take a
   first step. `gf32_multiplication` goes 16 to 14 in 139 nodes.
   `matmul_2x2x2` reaches 7 with the tree exhausted, in 184 nodes.
-  [`incumbent_search/what-it-reaches.md`](incumbent_search/what-it-reaches.md)
+  [`incumbent_search/what-it-reaches.md`](methods/bilinear_rank/branch_and_bound/what-it-reaches.md)
   has every count, and the wall it does not clear: `p^dim` rank computations per
   child, where `dim` is the quantity the search raises.
 
@@ -635,10 +635,10 @@ refuted.
   each route in turn it is right on all four questions timed, including one where
   it sends a 225-element pool to the subspace walk and the walk wins, so **the
   cost-weighted rule this was meant to become is not made**:
-  [`exhaustive_search/which-leaf-route-is-cheaper.md`](exhaustive_search/which-leaf-route-is-cheaper.md).
+  [`exhaustive_search/which-leaf-route-is-cheaper.md`](methods/bilinear_rank/exhaustive/which-leaf-route-is-cheaper.md).
 
 - **A check that the front page is the results files**,
-  [`reproduce/front_page.py`](reproduce/front_page.py), run in CI. `index.html`
+  [`reproduce/front_page.py`](evidence/reproduce/front_page.py), run in CI. `index.html`
   cited `descent_search/results.json` for two charts and a table and read it
   never; the charts fetch it now, and the table, which stays hand-typeset so the
   evidence survives JavaScript being off, is refused by CI when it drifts.
@@ -679,7 +679,7 @@ refuted.
   takes the field from `-q`, so `read_sms` gained the modular overload that
   `write_sms(ostream, ModularMatrix)` never had a partner for. The field-by-field
   comparison, with the file and line on both sides, is
-  [`formats/interchange/where-the-conventions-differ.md`](formats/interchange/where-the-conventions-differ.md);
+  [`formats/interchange/where-the-conventions-differ.md`](core/formats/interchange/where-the-conventions-differ.md);
   149 of his 153 matrices round-trip through the two halves and print
   identically under his own reader.
 
@@ -737,15 +737,15 @@ refuted.
   `13 ≤ rank ≤ 14` before. The exhaustive search refutes 12 in 146 402 553 nodes
   and `lower-the-bound` exhibits 13 in 80, so `[bdez2012]`'s 9.65·10⁹ tests
   agree with the answer rather than being what it rests on.
-  [`the-research-front/where-we-stand.md`](the-research-front/where-we-stand.md) and
-  [`descent_search/known_ranks.md`](descent_search/known_ranks.md) both said the
+  [`the-research-front/where-we-stand.md`](writeup/the-research-front/where-we-stand.md) and
+  [`descent_search/known_ranks.md`](evidence/benchmark_tensors/) both said the
   older bracket.
 
 - **`--orbit-test full|generators` is documented**, which it was not anywhere
   outside the binary that parses it. It is in
   [`OPTIONS/searching-for-rank.md`](OPTIONS/searching-for-rank.md) with the
   duplication its cheap arm leaves, in
-  [`how-the-search-works/parameters.md`](how-the-search-works/parameters.md)
+  [`how-the-search-works/parameters.md`](writeup/how-the-search-works/parameters.md)
   beside the parameter it moves, and in the browser console's catalogue. The same
   pass added `--anchor` to the parameters page, which had never been there
   either, and `walk-scheme --steps` as the accepted older spelling of `--flips`.
@@ -781,7 +781,7 @@ refuted.
   node at `<2,3,3>`, against 1.0% in the setwise stabiliser and 1.1% in the
   canonical image — the two operations the factored presentation and Linton's
   algorithm exist to make cheap were cheap, and the cost was somewhere else.
-  [`pool_cosets.h`](oracle_guided_search/pool_cosets.h) gets every child's
+  [`pool_cosets.h`](methods/bilinear_rank/canonical_augmentation/pool_cosets.h) gets every child's
   content from one pass a node by grouping pool residues into cosets of the
   current span, and the parent test now exits at the first candidate parent that
   beats its own rather than naming all of them. `<2,3,3>` at 8 went from **98.0 s
@@ -815,7 +815,7 @@ refuted.
   4 294 836 225. All were taken against the leaf as it stood before 2026-08-20.
   None has a measured replacement here and none is invented: what each was
   measured against is now written beside it, as
-  [`positioning/hardware-and-parallelism.md`](positioning/hardware-and-parallelism.md)
+  [`positioning/hardware-and-parallelism.md`](writeup/positioning/hardware-and-parallelism.md)
   already does. The `-s` and `--general-leaf` rows moved to the node counts and
   the upper bounds that survive the change, since a node count is not a property
   of the leaf.
@@ -836,7 +836,7 @@ refuted.
   leaves the inner loop entirely. Survivors are collected in Gray order, sorted
   per left and only then offered to the greedy, so the answer is bit-identical
   rather than merely equivalent — the same argument
-  [`gpu_leaf/why-the-answer-is-the-same.md`](gpu_leaf/why-the-answer-is-the-same.md)
+  [`gpu_leaf/why-the-answer-is-the-same.md`](infrastructure/gpu_leaf/why-the-answer-is-the-same.md)
   already makes for the kernel. The vector lists are now built whether or not the
   packed table fits, since they cost 2 KB at 9x9 and were the only thing keeping
   this off the shapes anyone runs.
@@ -859,16 +859,16 @@ refuted.
 
 - **The general-field leaf decides rank one without computing a rank**, and its
   per-element path now allocates nothing at all. `linear_algebra::is_rank_one` in
-  [`linear_algebra/measures.h`](linear_algebra/measures.h) takes a pointer and a
+  [`linear_algebra/measures.h`](core/linear_algebra/measures.h) takes a pointer and a
   shape rather than a `Matrix`, finds the first nonzero row, and cross-multiplies
   every later row against it — `a[p]·b[j] = b[p]·a[j]`, which is "is a multiple
   of" with the division cleared, so no modular inverse is taken and the answer
   returns at the first entry that disagrees. Against
-  [`rank`](linear_algebra/measures.h), which is `O(r·d·c)` and builds a
+  [`rank`](core/linear_algebra/measures.h), which is `O(r·d·c)` and builds a
   `SpanBasis`, copies every row into it and runs the elimination to the last row
   of a question settled at the second, this is `O(r·c)` in `Θ(1)` space.
   `keep_if_rank_one` in
-  [`exhaustive_search/subspace_walk.cpp`](exhaustive_search/subspace_walk.cpp)
+  [`exhaustive_search/subspace_walk.cpp`](methods/bilinear_rank/exhaustive/subspace_walk.cpp)
   now tests the combination buffer the walk already carries and forms a `Matrix`
   only for an element it keeps, which almost none are. No figure is claimed for
   it here; the timing is taken separately, under
@@ -877,9 +877,9 @@ refuted.
 - **Same verdicts, same counts.** `is_rank_one` is `rank == 1` and is held
   against it over every 2x2, 2x3 and 3x2 matrix over GF(2), GF(3) and GF(5),
   exhaustively, plus a sample at 3x3 over GF(5), in
-  [`exhaustive_search/tests/test_rank_one_predicate.cpp`](exhaustive_search/tests/test_rank_one_predicate.cpp).
+  [`exhaustive_search/tests/test_rank_one_predicate.cpp`](methods/bilinear_rank/exhaustive/tests/test_rank_one_predicate.cpp).
   It is the predicate
-  [`gf2_is_rank_one`](linear_algebra/gf2_bits.h) has always applied over GF(2),
+  [`gf2_is_rank_one`](core/linear_algebra/gf2_bits.h) has always applied over GF(2),
   where the only nonzero scalar is 1 and the cross-multiplication degenerates to
   a word comparison; the two must agree about what rank one is, because the
   search sends a leaf down one path or the other on the characteristic alone.
@@ -890,14 +890,14 @@ refuted.
   place of `O(dim * width)` multiply-accumulates. The successor is Knuth's
   Algorithm H, `[knuth2011]` §7.2.1.1, which names the digit to move in constant
   time, in
-  [`descent_search/reflected_gray_walk.h`](descent_search/reflected_gray_walk.h);
+  [`descent_search/reflected_gray_walk.h`](methods/bilinear_rank/reflected_gray_walk.h);
   the leaf itself moved into
-  [`exhaustive_search/subspace_walk.h`](exhaustive_search/subspace_walk.h).
+  [`exhaustive_search/subspace_walk.h`](methods/bilinear_rank/exhaustive/subspace_walk.h).
   Measured on one core at **2.52x** an element over GF(3) at 3x6 dimension 12,
   **1.74x** over GF(5) and **1.58x** over GF(7), and the `dim` term is gone
   rather than reduced: the rebuild rises 32 ns an element per dimension added
   and the walk does not move. GF(2) is untouched and keeps its own packed walk
-  in [`gf2_leaf.h`](exhaustive_search/gf2_leaf.h).
+  in [`gf2_leaf.h`](methods/bilinear_rank/exhaustive/gf2_leaf.h).
 
   **The order changed, so the leaf can hand back a different rank-one basis.**
   Not a different verdict: the leaf answers whether `needed` independent
@@ -942,7 +942,7 @@ numbers somebody has published.
   `cyclic_f2_7`, whose rank `[wang2026]` closes at 13 from both sides; and
   `matmul_2x3x4`, `matmul_3x3x4` and `matmul_3x4x4`, the three small formats that
   paper leaves open. Shapes, naive costs, targets and the two moduli are in
-  [`fixtures/published-targets.md`](fixtures/published-targets.md); the bounds are
+  [`fixtures/published-targets.md`](evidence/fixtures/published-targets.md); the bounds are
   pinned on all six in `rank_metric_bound/tests/`, where they cost 4.1 s.
 
 - **A GPU proof of concept for the leaf test**, `gpu_leaf/`, built only where
@@ -951,14 +951,14 @@ numbers somebody has published.
   on one core, with survivor sets compared map for map against the shipped leaf on
   thirteen questions.
 
-- **A device ranking**, [`run_limits/device.h`](run_limits/device.h), in the shape
+- **A device ranking**, [`run_limits/device.h`](infrastructure/run_limits/device.h), in the shape
   `integer_programme/solver_chain.h` already uses for solvers: the order is fixed,
   the availability is not, and an absent backend is a state reported rather than an
   error found downstream. `decide-rank` prints which device would answer.
   **No GPU backend is compiled in**, and it says so.
 
 - **A span held as its rank filtration**,
-  [`descent_search/sorted_span.h`](descent_search/sorted_span.h). The leaf test and
+  [`descent_search/sorted_span.h`](methods/bilinear_rank/greedy_heuristic/sorted_span.h). The leaf test and
   the minimum-weight cost both become dimensions of `R[1] ⊆ … ⊆ R[16]`, so a sort
   over `p^dim` becomes a counting pass over sixteen buckets and the state that
   survives is 24 KB at `<4,4,4>`.

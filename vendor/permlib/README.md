@@ -8,7 +8,7 @@ Thomas Rehn's PermLib, the `include/` tree only, at upstream commit
 **Why it is here.** `permlib_api.h`'s `smallestSetImage` is Linton's *Finding the
 smallest image of a set* (ISSAC 2004), credited in
 `include/permlib/search/orbit_lex_min_search.h:49`. That is the primitive
-[`../../orbit_reduction/subspace_canon.h`](../../orbit_reduction/subspace_canon.h)
+[`../../methods/bilinear_rank/orbit_reduction/subspace_canon.h`](../../methods/bilinear_rank/orbit_reduction/subspace_canon.h)
 needs, and writing one instead would be re-deriving a 2004 paper. The review
 that reached that conclusion, and the reason nauty is the wrong instrument here
 rather than merely a slower one, is summarised in that header.
@@ -28,7 +28,7 @@ build that loses the define is broken for the shapes it exists to reach.
 
 Losing it is easy: a new vendor drop, a second build system, somebody compiling a
 file by hand. So it is checked rather than trusted, twice, in
-[`../../oracle_guided_search/pool_set_canon.cpp`](../../oracle_guided_search/pool_set_canon.cpp):
+[`../../methods/bilinear_rank/canonical_augmentation/pool_set_canon.cpp`](../../methods/bilinear_rank/canonical_augmentation/pool_set_canon.cpp):
 a `static_assert` on the type stops such a build at compile time with the reason,
 and a run-time check refuses a pool that does not fit the point type rather than
 handing PermLib an index that will wrap.
