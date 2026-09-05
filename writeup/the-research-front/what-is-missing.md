@@ -21,7 +21,7 @@ needs is not automatically a gap in this one:
   list and is off it, and how it came off is the lesson. Nobody asked it the
   cheap question. The solver was asked `--target 10`, which is a *find*, and it
   is `--target 9`, a *refutation*, that settles the rank: `decide-rank` returns
-  NO exhaustively in **7.65 s over 4729 nodes**, so no ten-product algorithm is
+  NO exhaustively in **3.93 s over 4729 nodes**, so no ten-product algorithm is
   beaten and `rank(f3_3x6) = 10`. The instance was never out of reach; the
   question was being asked the expensive way round.
 

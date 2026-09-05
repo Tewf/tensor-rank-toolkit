@@ -38,9 +38,9 @@ The paper and the table identifying these fixtures with it are in
 [`README.md`](README.md).
 
 **`f3_3x6`: the heuristic is optimal, and this repository now proves it alone.**
-Step 3 returns 10 in 17.28 s, and `decide-rank --target 9` returns NO
-exhaustively in 7.65 s over 4729 nodes. Two sides, 25 seconds, no citation
-needed: `rank(f3_3x6) = 10`. Their 566-second run agrees, and is no longer what
+Step 3 returns 10 in 2.69 s, and `decide-rank --target 9` returns NO
+exhaustively in 3.93 s over 4729 nodes. Two sides, under seven seconds, no
+citation needed: `rank(f3_3x6) = 10`. Their 566-second run agrees, and is no longer what
 the claim rests on.
 
 **`f2_5x5`: settled here, and it took both directions.** The descent alone
