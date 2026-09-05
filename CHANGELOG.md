@@ -40,6 +40,25 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   both entries sat in its bibliography uncited. And its README's clean
   command was `latexmk -C`, which deletes the PDF it had just built.
 
+- **Three citations put on the ground they stand on.** The canonical route's
+  cost derivation cited `seress2003` and `luks1993`, and neither key existed;
+  Luks is now in the ledger as Read, from his own open PDF, with Propositions
+  4.2 and 4.3 exactly as cited, and Seress's Theorem 4.5.5 as checked at second
+  hand. The same page quotes Linton's section 3.4 verbatim under a ledger entry
+  saying nothing of his may be quoted, and the entry now states the real
+  position: in hand on 2026-08-20, not on file, unverified until reopened. And
+  "de Groote's theorem" for the GF(16) floor pointed at his 1978 isotropy
+  paper; the credit is Winograd's and de Groote's 1983 paper, through the read
+  Lempel-Seroussi-Winograd entry and a new `degroote1983`. The article cites
+  Barbulescu et al. and Givaro where it uses them and drops the McKay entry
+  nothing referred to.
+
+- **`[chen2025]`'s open question has three measured answers, on one table.**
+  Two pages each named two of them and not the same two. `where-we-sit.md`
+  now carries the walk's 12, the descent's 10 and the solver's silence at
+  300 s with and without symmetry breaking, each with its record, and the
+  other two pages point there.
+
 ### Changed
 
 - **A documentation pass over every group, against named standards.** The
@@ -54,6 +73,12 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   names the page.
 
 ### Added
+
+- **The `f3_3x6` flip walk is a CI question.** `walk-scheme` from the naive
+  scheme, 8 seeds of 20 000 flips, reaches 12 on the one polynomial fixture
+  the open question above is answered on, and that 12 was typed on two pages
+  with two different budgets and no record. It is the fourth walk row of
+  `flip_graph/results.json` now, re-derived by `measure.py --check`.
 
 - **`decide-rank --emit-operators`**: the one command whose witness was
   verified and then discarded now writes it, as the same three SMS files
