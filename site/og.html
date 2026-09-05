@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- The link-preview card, site/og.png, is this page rendered at 2400x1260:
+
+       google-chrome --headless=new --hide-scrollbars --window-size=2400,1260 \
+         --screenshot=site/og.png file://$PWD/site/og.html
+
+     It is drawn from the same tokens as style.css so the card and the site
+     stay one place. Edit the words here, re-run the line, commit both. -->
+<html lang="en"><head><meta charset="utf-8"><title>tensor-rank-toolkit</title>
+<style>
+  :root {
+    --paper: #F4F6F9; --surface: #FFFFFF; --ink: #0F1B2A; --muted: #5A6B80;
+    --line: #D7DEE7; --teal: #10707E;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  html, body { margin: 0; width: 2400px; height: 1260px; background: var(--paper); overflow: hidden; }
+  .card { position: relative; width: 2400px; height: 1260px; font-family: var(--sans); color: var(--ink); }
+  .eyebrow { position: absolute; left: 130px; top: 120px; font-family: var(--mono); font-size: 30px;
+             letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  h1 { position: absolute; left: 126px; top: 196px; margin: 0; font-size: 132px; line-height: 1.0;
+       font-family: "Inter Display", Inter, var(--sans); font-weight: 700; letter-spacing: -0.03em; }
+  .tiles { position: absolute; left: 130px; top: 648px; width: 2140px; height: 262px;
+           display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--line);
+           border-radius: 10px; background: var(--surface); box-sizing: border-box; }
+  .tile { padding: 60px 45px 0 45px; border-left: 1px solid var(--line); }
+  .tile:first-child { border-left: 0; }
+  .num { font-family: var(--mono); font-size: 62px; color: var(--ink); margin: 0 0 22px 0; }
+  .cap { font-size: 27px; line-height: 1.6; color: var(--muted); margin: 0; max-width: 600px; }
+  .url { position: absolute; left: 130px; top: 1095px; font-family: var(--mono); font-size: 33px; color: var(--teal); }
+</style></head>
+<body><div class="card">
+  <div class="eyebrow">C++20 on Givaro</div>
+  <h1>How few multiplications does<br>a product need?</h1>
+  <div class="tiles">
+    <div class="tile"><p class="num">25 → 14</p><p class="cap">products for 5×5 over GF(2), found by descent</p></div>
+    <div class="tile"><p class="num">13</p><p class="cap">a rank proved by exhaustion, not guessed</p></div>
+    <div class="tile"><p class="num">10</p><p class="cap">strands, from a cheap descent to SAT with checked refutations</p></div>
+  </div>
+  <div class="url">tewf.github.io/tensor-rank-toolkit</div>
+</div></body></html>

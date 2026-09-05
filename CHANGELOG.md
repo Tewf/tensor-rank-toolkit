@@ -60,6 +60,13 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   300 s with and without symmetry breaking, each with its record, and the
   other two pages point there.
 
+- **The link-preview card no longer claims an affiliation, and counts ten
+  strands.** `site/og.png`, what Slack or LinkedIn show for the repository's
+  link, carried "Laboratoire Jean Kuntzmann" in its top line and "9 strands"
+  in its third tile, and was a raster with no source. It is drawn from
+  `site/og.html` now, in the site's own tokens, by the one Chrome line that
+  page's header gives.
+
 ### Changed
 
 - **A documentation pass over every group, against named standards.** The

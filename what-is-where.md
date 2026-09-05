@@ -52,7 +52,8 @@ writeup/                 the argument, as opposed to the machinery
   the-research-front/      where the field stands
 
 web_interface/           a browser console for the tools, stdlib only
-site/                    the stylesheet, charts and shared navigation
+site/                    the stylesheet, charts, shared navigation, and the
+                         link-preview card with the page it is rendered from
 OPTIONS.md + OPTIONS/    every flag, its default, and what measured it
 MEASURING.md             how a timing was taken, and what it does not mean
 references.md            every paper cited anywhere here, by the keys the
