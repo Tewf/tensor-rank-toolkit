@@ -283,7 +283,7 @@ term.
 
 The combinatorial formulation searches for a subspace of dimension $r$
 possessing a basis of rank-one maps, choosing successive basis elements from an
-explicit pool. The satisfiability formulation introduces one variable per
+explicit pool; it is the formulation of \cite{bdez}. The satisfiability formulation introduces one variable per
 coordinate of each factor and constrains their products to reproduce $T$.
 
 The two decide the same question and their space requirements are not
@@ -321,8 +321,8 @@ distinction is the whole point, since the search itself is delegated.
 
 \begin{remark}
 Membership in FNP is realised literally. On a satisfying assignment the
-implementation reconstructs the rank-one matrices, multiplies them out, and
-compares against $T$, rejecting the answer if they differ. A positive answer
+implementation reconstructs the rank-one matrices, multiplies them out in exact
+arithmetic~\cite{givaro}, and compares against $T$, rejecting the answer if they differ. A positive answer
 therefore does not rest on trusting the solver or the encoding. A negative answer
 may be accompanied by a DRAT refutation checked by an independent program.
 \end{remark}
@@ -860,8 +860,6 @@ Nothing here settles the bilinear rank problem.
 \bibitem{lisonek2016} P.~Lison\v{e}k and L.~Trummer, \emph{Algorithms for the
   minimum weight of linear codes}, Advances in Mathematics of Communications
   \textbf{10} (2016), 195--207.
-\bibitem{mckay} B.~D.~McKay, \emph{Isomorph-free exhaustive generation},
-  Journal of Algorithms 26 (1998), 306--324.
 \bibitem{givaro} The CASYS team, \emph{Givaro: exact arithmetic over
   $\GF(p)$ and over the rationals}.
 \end{thebibliography}
