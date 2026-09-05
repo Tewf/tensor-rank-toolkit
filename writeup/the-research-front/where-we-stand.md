@@ -32,17 +32,16 @@ words: "Flip graphs are useful for finding low-rank tensor representations, but
 it is not clear how to use the technique for checking whether an optimum has
 been reached."
 
-And their open question is the symmetry both strands attacked today: "constant
-factors can be freely moved between the components of a rank-one tensor ... it
-is unclear what is the best way of doing this. This may be an explanation why an
-automated search in the flip graph works best for `K = Z2`." Two independent
-answers were measured here on 2026-08-16 and both are negative: quotienting by
-that freedom makes the flip graph run over `GF(3)` without making it
-competitive, and breaking the same symmetry in the SAT encoding is sound and
-does not rescue `f3_3x6`.
+And their open question is the symmetry both strands attacked on 2026-08-16:
+"constant factors can be freely moved between the components of a rank-one
+tensor ... it is unclear what is the best way of doing this. This may be an
+explanation why an automated search in the flip graph works best for `K = Z2`."
+Three answers have been measured here, the walk's, the descent's and the
+solver's, and all are negative; they sit on one table in
+[`where-we-sit.md`](../positioning/where-we-sit.md).
 
-**On the upper-bound side we were a decade behind until today**, when the flip
-graph was implemented and recovered Strassen by walking. That is
+**On the upper-bound side we were a decade behind until 2026-08-16**, when the
+flip graph was implemented and recovered Strassen by walking. That is
 `[kauers2023]`, the 2023 method, and reaching `[moosbauer2025]` means adding
 symmetry to the walk, which is exactly the group the orbit work already computes.
 

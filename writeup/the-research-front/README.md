@@ -41,11 +41,12 @@ it replaced is on [`what-is-missing.md`](what-is-missing.md).
 
 **And one open question has been answered, in the direction nobody wanted.**
 `[chen2025]` closes by asking how to quotient the scalar freedom over `GF(p)` and
-says it is unclear what the best way is. Two answers were measured here and both
-are negative: the quotient makes the method work over `GF(3)` without making it
-competitive, and on `f3_3x6` the flip graph over eight seeds and 60 000 flips
-reaches 12 where the descent reaches **10**. A measured no to a printed question
-is a result, and it is cheaper to publish than a yes.
+says it is unclear what the best way is. Three answers were measured here and
+all are negative: the quotient makes the walk work over `GF(3)` without making
+it competitive, the descent still beats it, and the same quotient inside the SAT
+encoding rescues nothing; the table is on
+[`where-we-sit.md`](../positioning/where-we-sit.md). A measured no to a printed
+question is a result, and it is cheaper to publish than a yes.
 
 ## The three questions, kept apart
 
