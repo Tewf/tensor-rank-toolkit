@@ -25,7 +25,7 @@ Divide each route's seconds by its own node count, and both by one pool scan:
 | `<2,2,2>` | 7 | 1.84 us, **0.20** scans | 1 914 us, 210 scans | 1 040x | 226x | 4.6x |
 | `<2,2,3>` | 8 | 2.90 us, **0.034** scans | 409 us, 4.80 scans | 141x | 32.3x | 4.4x |
 | `<2,2,4>` | 10 | 6.31 us, **0.012** scans | 1 483 us, 2.82 scans | 235x | 121x | 1.9x |
-| `<2,3,3>` | 8 | 3.35 us, **0.00053** scans | 10 734 us, 1.71 scans | 3 204x | 212x | 15.1x |
+| `<2,3,3>` | 8 | 3.35 us, **0.00053** scans | 10 734 us, 1.71 scans | 3 209x | 212x | 15.1x |
 
 **The plain node's share of the pool falls to nothing and the canonical node's
 cannot fall below one.** A plain node costs two to six microseconds whatever the
@@ -33,7 +33,7 @@ shape, because a deep node scans almost nothing and the tree is deep nodes; a
 canonical node is a pool pass plus its leaf, and converges to about 1.7 of them.
 
 So the price ratio grows with the pool while the node saving does not: 73x to
-3 204x against 11x to 226x. `rho <= |G|` allows more, but the measured saving is
+3 209x against 11x to 226x. `rho <= |G|` allows more, but the measured saving is
 0.017% to 5% of it and nothing in the sweep suggests otherwise. **There is no
 constant that closes two orders of magnitude, and the model does not try.**
 

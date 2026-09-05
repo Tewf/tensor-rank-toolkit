@@ -102,7 +102,7 @@ differ in *order* and not in a constant: `Theta(sum |O_i|^2)` against
 it gets wrong, which is now **zero**, and to the count of rows it is more than
 12x out on, which is **one and is named**: `<2,3,3>` at 8, where the fitted `rho`
 reads 966 against a measured 212 and the per-node price reads 1 100 against a
-measured 3 204, so the two errors compound instead of cancelling. Widening the
+measured 3 209, so the two errors compound instead of cancelling. Widening the
 tolerance until it fitted would have hidden that, the way taking `rho <= |G|` as
 an estimate once did.
 

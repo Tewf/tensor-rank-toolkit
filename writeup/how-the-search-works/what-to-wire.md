@@ -95,7 +95,7 @@ nothing, which is the harder half and was an open objection until 2026-08-21.
 **There is a condition and it is sound.** `L = target - n*k` is the levels of
 augmentation. At `L >= 2` the route loses by 1.9x to 15x structurally: a plain
 node scans the live suffix `[from, |P|)` and a canonical node must scan the whole
-pool, so the per-node price grows with the pool (73x to 3 204x) where the node
+pool, so the per-node price grows with the pool (73x to 3 209x) where the node
 saving does not (11x to 226x). At `L == 1` both routes visit the **identical**
 tree, `orbits + 1` nodes either way, and the route wins at `<3,3,3>`: 2.26 s
 against 4.87 s. `price_canonical_route` now carries both arms and gets ten rows
