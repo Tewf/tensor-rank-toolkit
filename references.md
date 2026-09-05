@@ -349,8 +349,10 @@ invariant cheap was long the part not implemented here, which
 [`deduplication-cost.md`](methods/bilinear_rank/canonical_augmentation/deduplication-cost.md) measures the
 absence of; it now exists as
 [`pool_set_canon.h`](methods/bilinear_rank/canonical_augmentation/pool_set_canon.h), a reduction to
-`[linton2004]` through `[permlib]` rather than an implementation, and is not yet
-the parent test's canonical form.
+`[linton2004]` through `[permlib]` rather than an implementation, and since
+2026-08-20 the parent test's canonical form:
+[`canonical_augmentation.cpp`](methods/bilinear_rank/canonical_augmentation/canonical_augmentation.cpp)
+presents it once for the whole walk and hands it to `is_canonical_augmentation`.
 
 **`junttila2020`**: T. Junttila, M. Karppa, P. Kaski, J. Kohonen. *An adaptive
 prefix-assignment technique for symmetry reduction.* Journal of Symbolic
