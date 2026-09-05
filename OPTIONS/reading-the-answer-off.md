@@ -7,8 +7,8 @@ search at all. Precedence and `BILINEAR_TUNABLES`:
 ## `decide-rank-by-pencil`
 
 The Kronecker canonical form of a two-slice tensor, exactly and in polynomial
-time, and the rank bound it gives. On a 4x4 pencil it answers in about
-50 microseconds.
+time, and the rank bound it gives. On a 4x4 pencil it answers in under a
+tenth of a millisecond.
 
 | Flag | Default | What chose the default |
 |---|---|---|
