@@ -127,6 +127,11 @@ WALK_QUESTIONS = [
      "flips": 20000, "seeds": 8},
     {"name": "<3,3,3> from naive, 20 000 flips over 8 seeds", "tensor": "matmul_3x3x3",
      "flips": 20000, "seeds": 8},
+    # The one polynomial fixture the walk is measured on, because [chen2025]'s
+    # open question is answered on it: the scalar quotient makes the walk run
+    # over GF(3) and it still reaches 12 where the descent reaches 10.
+    {"name": "f3_3x6 from naive, 20 000 flips over 8 seeds", "tensor": "f3_3x6",
+     "flips": 20000, "seeds": 8},
 ]
 
 # The flags every published satisfiability number was taken under. They are here

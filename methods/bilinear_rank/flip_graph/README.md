@@ -28,9 +28,10 @@ walking from a bad start is what makes a flip walk look worse than it is.
 ## The published numbers
 
 [`results.json`](results.json) holds them, and `evidence/reproduce/measure.py --check`
-re-derives every count in it on each CI run. Five rows: the `⟨2,2,2⟩` plateau
+re-derives every count in it on each CI run. Six rows: the `⟨2,2,2⟩` plateau
 crossing at a 380-state budget and its negative control at 370, and the flip
-walk on `⟨2,2,2⟩`, GF(16) and `⟨3,3,3⟩`.
+walk on `⟨2,2,2⟩`, GF(16), `⟨3,3,3⟩` and `f3_3x6`, the last because it is the
+fixture `[chen2025]`'s open question is answered on.
 
 They exist because these numbers were prose before. `⟨2,2,2⟩` crossing to 7 was
 quoted in three documents at 0.11 s, a figure that is `walk-scheme`'s and was
