@@ -1290,9 +1290,9 @@ records on the hardness side, showing up again on the algorithms side.
 **`RGHW(C, C2, 1)` from that package is the baseline this module has to name**,
 and the review is not finished until it has.
 
-**But do not trust that baseline's answer without checking it.** Reading the
-implementation on 2026-08-22 turned up an unsoundness in `core.py`, not in the
-paper. Line 759 drops a generator matrix from a pass whenever its redundancy
+**Use version 1.2.1 or later; earlier versions can answer too high.** Reading
+the implementation on 2026-08-22 turned up an unsoundness in `core.py`, not in
+the paper. Line 759 drops a generator matrix from a pass whenever its redundancy
 exceeds the pass index, `red[j] <= w`; line 794 then credits that same matrix the
 full `(w+1) − R_j` in the lower bound from `w = R_j` onward. The bound needs every
 credited matrix to have had its message weights `1 … w` enumerated, and a
@@ -1308,15 +1308,17 @@ to it is through the matrix that is skipped until `w = 2`. Algorithm 1 of the
 paper enumerates with **all** `m` matrices every pass and is sound; the skip is an
 "improvement" introduced only in §5.1.
 
-**What was verified here and what was not.** The source lines, the arithmetic of
-the counterexample, and the inference from the two: all checked directly. The
-package itself was **not run** — Sage is not installed on this machine — so this
-is a reading plus a proof, not an observed failure. Two consequences for this
-module: implement `[lisonek2016]`'s per-`(w, j)` refinement, which `core.py` does
-not do and which is strictly better; and keep the redundancy beside its matrix
-rather than in a parallel array, because line 794 indexes an uncompressed `red`
-with a compressed index and is only correct while `red` happens to be
-non-decreasing. What nobody has done is put the
+**Fixed upstream in version 1.2.1**, commit `1586369` of 2026-10-06, after the
+author was pointed to this note: every matrix now enters every pass, and each contribution
+to the bound is clamped at 0. Dropping matrices only from the end of the list
+also makes line 794's index agree with `red` again. **Run here on 2026-10-07**
+under Sage 10.9 from conda-forge (env `sage`), on the counterexample above: the
+version before the fix returns `GHW(C, 1) = 4`, `hierarchy(C)[0] = 4` and
+`RGHW(C, ⟨row 0⟩, 1) = 4`. Version 1.2.1 returns 3 for all three, which matches
+brute force. So the failure is now observed and the fix is confirmed. One
+consequence for this module still stands: implement `[lisonek2016]`'s
+per-`(w, j)` refinement, which 1.2.1 still does not do and which is strictly
+better. What nobody has done is put the
 Rado-Edmonds driver on top of that oracle and sum the successive `M₁`, which is
 the minimum-weight basis, and nobody has done any of it outside a finite field.
 
