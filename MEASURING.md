@@ -120,3 +120,14 @@ this goes wrong, in
 Two measurements sharing a machine measure each other. Nothing else may be
 running: not a second fixture, not a browser, not a build. `ctest -j2` is for
 checking that the suite passes, never for timing anything inside it.
+
+## Deviations
+
+A departure from this protocol is written beside the number it touches, never
+left silent. Two are on record, both above:
+
+- A published node count over 5 000 000 means a non-default `--node-limit`, and its
+  row carries the flag: the GF(16) row of `methods/satisfiability/results.json`.
+- A ratio quoted as `36 to 189 times` became `one to two orders of magnitude`
+  after a hand run moved one fixture's ratio from 189 to 85 with no change in the
+  code.
