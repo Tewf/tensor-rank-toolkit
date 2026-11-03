@@ -62,7 +62,9 @@ jobs:
           sudo install build/kissat /usr/local/bin/
           cd ..
           git clone --depth 1 https://github.com/marijnheule/drat-trim
-          make -C drat-trim drat-trim
+          # Upstream's Makefile compiles with -std=c99, which hides getc_unlocked on a
+          # newer gcc; gnu99 declares it.
+          gcc -std=gnu99 -O2 drat-trim/drat-trim.c -o drat-trim/drat-trim
           sudo install drat-trim/drat-trim /usr/local/bin/
           kissat --version
           command -v drat-trim
