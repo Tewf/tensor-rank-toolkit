@@ -8,7 +8,7 @@ namespace {
 
 bool holds(Relation relation, const Number& left, const Number& right) {
     switch (relation) {
-        case Relation::LessOrEqual: return left <= right;
+        case Relation::LessOrEqual: return !(right < left);
         case Relation::GreaterOrEqual: return left >= right;
         case Relation::Equal: return left == right;
     }

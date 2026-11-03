@@ -56,7 +56,7 @@ Status optimise(Tableau& tableau, const std::vector<Number>& cost) {
         Number tightest = Number(0);
         for (std::size_t row = 0; row < tableau.rows.size(); ++row) {
             const Number& coefficient = tableau.rows[row][entering];
-            if (coefficient <= Number(0)) continue;
+            if (!(Number(0) < coefficient)) continue;
             const Number ratio = tableau.rows[row][tableau.columns] / coefficient;
             const bool better = leaving == tableau.rows.size() || ratio < tightest ||
                                 (ratio == tightest && tableau.basis[row] < tableau.basis[leaving]);
